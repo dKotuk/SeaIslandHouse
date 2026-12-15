@@ -1,0 +1,717 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="wood0"]
+albedo_color = Color(0.68235,0.46667,0.27843,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="wood1"]
+albedo_color = Color(0.73333,0.52157,0.32157,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="wood2"]
+albedo_color = Color(0.46667,0.31373,0.19608,1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="CoveTread0"]
+material = SubResource("wood0")
+size = Vector3(0.27571, 0.34143, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveTread1"]
+material = SubResource("wood1")
+size = Vector3(0.27571, 0.54286, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveTread2"]
+material = SubResource("wood0")
+size = Vector3(0.27571, 0.74429, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveTread3"]
+material = SubResource("wood1")
+size = Vector3(0.27571, 0.94571, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveTread4"]
+material = SubResource("wood0")
+size = Vector3(0.27571, 1.14714, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveTread5"]
+material = SubResource("wood1")
+size = Vector3(0.27571, 1.34857, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveTread6"]
+material = SubResource("wood0")
+size = Vector3(0.27571, 1.55000, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveLanding0"]
+material = SubResource("wood1")
+size = Vector3(0.36600, 1.55000, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveLanding1"]
+material = SubResource("wood0")
+size = Vector3(0.36600, 1.55000, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveLanding2"]
+material = SubResource("wood1")
+size = Vector3(0.36600, 1.55000, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveLanding3"]
+material = SubResource("wood0")
+size = Vector3(0.36600, 1.55000, 1.88000)
+
+[sub_resource type="BoxMesh" id="CoveLanding4"]
+material = SubResource("wood1")
+size = Vector3(0.36600, 1.55000, 1.88000)
+
+[sub_resource type="BoxMesh" id="CovePeg00"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 0.70000, 0.16000)
+
+[sub_resource type="BoxMesh" id="CovePeg01"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 1.97000, 0.16000)
+
+[sub_resource type="BoxMesh" id="CovePeg20"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 0.70000, 0.16000)
+
+[sub_resource type="BoxMesh" id="CovePeg21"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 1.97000, 0.16000)
+
+[sub_resource type="ConvexPolygonShape3D" id="Cove0"]
+points = PackedVector3Array(-17.36000, 2.88000, 0.56000, -17.36000, 2.88000, 2.44000, -17.36000, 2.68000, 0.56000, -17.36000, 2.68000, 2.44000, -15.43000, 4.29000, 0.56000, -15.43000, 4.29000, 2.44000, -15.43000, 2.68000, 0.56000, -15.43000, 2.68000, 2.44000)
+
+[sub_resource type="ConvexPolygonShape3D" id="Cove1"]
+points = PackedVector3Array(-15.43000, 4.29000, 0.56000, -15.43000, 4.29000, 2.44000, -15.43000, 2.68000, 0.56000, -15.43000, 2.68000, 2.44000, -13.60000, 4.29000, 0.56000, -13.60000, 4.29000, 2.44000, -13.60000, 2.68000, 0.56000, -13.60000, 2.68000, 2.44000)
+
+[sub_resource type="BoxMesh" id="EastTread0"]
+material = SubResource("wood0")
+size = Vector3(0.43333, 0.32667, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastTread1"]
+material = SubResource("wood1")
+size = Vector3(0.43333, 0.51333, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastTread2"]
+material = SubResource("wood0")
+size = Vector3(0.43333, 0.70000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastTread3"]
+material = SubResource("wood1")
+size = Vector3(0.43333, 0.88667, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastTread4"]
+material = SubResource("wood0")
+size = Vector3(0.43333, 1.07333, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastTread5"]
+material = SubResource("wood1")
+size = Vector3(0.43333, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastLanding0"]
+material = SubResource("wood0")
+size = Vector3(0.32500, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastLanding1"]
+material = SubResource("wood1")
+size = Vector3(0.32500, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastLanding2"]
+material = SubResource("wood0")
+size = Vector3(0.32500, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastLanding3"]
+material = SubResource("wood1")
+size = Vector3(0.32500, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastLanding4"]
+material = SubResource("wood0")
+size = Vector3(0.32500, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastLanding5"]
+material = SubResource("wood1")
+size = Vector3(0.32500, 1.26000, 2.05000)
+
+[sub_resource type="BoxMesh" id="EastPeg00"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 0.70000, 0.16000)
+
+[sub_resource type="BoxMesh" id="EastPeg01"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 1.68000, 0.16000)
+
+[sub_resource type="BoxMesh" id="EastPeg20"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 0.70000, 0.16000)
+
+[sub_resource type="BoxMesh" id="EastPeg21"]
+material = SubResource("wood2")
+size = Vector3(0.15000, 1.68000, 0.16000)
+
+[sub_resource type="ConvexPolygonShape3D" id="East0"]
+points = PackedVector3Array(16.15000, 2.88000, 5.52500, 16.15000, 2.88000, 3.47500, 16.15000, 2.68000, 5.52500, 16.15000, 2.68000, 3.47500, 13.55000, 4.00000, 5.52500, 13.55000, 4.00000, 3.47500, 13.55000, 2.68000, 5.52500, 13.55000, 2.68000, 3.47500)
+
+[sub_resource type="ConvexPolygonShape3D" id="East1"]
+points = PackedVector3Array(13.55000, 4.00000, 5.52500, 13.55000, 4.00000, 3.47500, 13.55000, 2.68000, 5.52500, 13.55000, 2.68000, 3.47500, 11.60000, 4.00000, 5.52500, 11.60000, 4.00000, 3.47500, 11.60000, 2.68000, 5.52500, 11.60000, 2.68000, 3.47500)
+
+[sub_resource type="BoxMesh" id="SouthTread0"]
+material = SubResource("wood0")
+size = Vector3(1.94000, 0.33875, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread1"]
+material = SubResource("wood1")
+size = Vector3(1.94000, 0.53750, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread2"]
+material = SubResource("wood0")
+size = Vector3(1.94000, 0.73625, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread3"]
+material = SubResource("wood1")
+size = Vector3(1.94000, 0.93500, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread4"]
+material = SubResource("wood0")
+size = Vector3(1.94000, 1.13375, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread5"]
+material = SubResource("wood1")
+size = Vector3(1.94000, 1.33250, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread6"]
+material = SubResource("wood0")
+size = Vector3(1.94000, 1.53125, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthTread7"]
+material = SubResource("wood1")
+size = Vector3(1.94000, 1.73000, 0.27250)
+
+[sub_resource type="BoxMesh" id="SouthLanding0"]
+material = SubResource("wood0")
+size = Vector3(1.94000, 1.73000, 0.33000)
+
+[sub_resource type="BoxMesh" id="SouthLanding1"]
+material = SubResource("wood1")
+size = Vector3(1.94000, 1.73000, 0.33000)
+
+[sub_resource type="BoxMesh" id="SouthLanding2"]
+material = SubResource("wood0")
+size = Vector3(1.94000, 1.73000, 0.33000)
+
+[sub_resource type="BoxMesh" id="SouthPeg00"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 0.70000, 0.15000)
+
+[sub_resource type="BoxMesh" id="SouthPeg01"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 2.15000, 0.15000)
+
+[sub_resource type="BoxMesh" id="SouthPeg20"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 0.70000, 0.15000)
+
+[sub_resource type="BoxMesh" id="SouthPeg21"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 2.15000, 0.15000)
+
+[sub_resource type="ConvexPolygonShape3D" id="South0"]
+points = PackedVector3Array(-4.97000, 2.44000, 15.32000, -3.03000, 2.44000, 15.32000, -4.97000, 2.24000, 15.32000, -3.03000, 2.24000, 15.32000, -4.97000, 4.03000, 13.14000, -3.03000, 4.03000, 13.14000, -4.97000, 2.24000, 13.14000, -3.03000, 2.24000, 13.14000)
+
+[sub_resource type="ConvexPolygonShape3D" id="South1"]
+points = PackedVector3Array(-4.97000, 4.03000, 13.14000, -3.03000, 4.03000, 13.14000, -4.97000, 2.24000, 13.14000, -3.03000, 2.24000, 13.14000, -4.97000, 4.03000, 12.15000, -3.03000, 4.03000, 12.15000, -4.97000, 2.24000, 12.15000, -3.03000, 2.24000, 12.15000)
+
+[sub_resource type="BoxMesh" id="NorthTread0"]
+material = SubResource("wood0")
+size = Vector3(1.90000, 0.32889, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread1"]
+material = SubResource("wood1")
+size = Vector3(1.90000, 0.51778, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread2"]
+material = SubResource("wood0")
+size = Vector3(1.90000, 0.70667, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread3"]
+material = SubResource("wood1")
+size = Vector3(1.90000, 0.89556, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread4"]
+material = SubResource("wood0")
+size = Vector3(1.90000, 1.08444, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread5"]
+material = SubResource("wood1")
+size = Vector3(1.90000, 1.27333, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread6"]
+material = SubResource("wood0")
+size = Vector3(1.90000, 1.46222, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread7"]
+material = SubResource("wood1")
+size = Vector3(1.90000, 1.65111, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthTread8"]
+material = SubResource("wood0")
+size = Vector3(1.90000, 1.84000, 0.25222)
+
+[sub_resource type="BoxMesh" id="NorthLanding0"]
+material = SubResource("wood1")
+size = Vector3(1.90000, 1.84000, 0.32333)
+
+[sub_resource type="BoxMesh" id="NorthLanding1"]
+material = SubResource("wood0")
+size = Vector3(1.90000, 1.84000, 0.32333)
+
+[sub_resource type="BoxMesh" id="NorthLanding2"]
+material = SubResource("wood1")
+size = Vector3(1.90000, 1.84000, 0.32333)
+
+[sub_resource type="BoxMesh" id="NorthPeg00"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 0.70000, 0.15000)
+
+[sub_resource type="BoxMesh" id="NorthPeg01"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 2.26000, 0.15000)
+
+[sub_resource type="BoxMesh" id="NorthPeg20"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 0.70000, 0.15000)
+
+[sub_resource type="BoxMesh" id="NorthPeg21"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 2.26000, 0.15000)
+
+[sub_resource type="ConvexPolygonShape3D" id="North0"]
+points = PackedVector3Array(2.95000, 2.47000, -15.80000, 1.05000, 2.47000, -15.80000, 2.95000, 2.27000, -15.80000, 1.05000, 2.27000, -15.80000, 2.95000, 4.17000, -13.53000, 1.05000, 4.17000, -13.53000, 2.95000, 2.27000, -13.53000, 1.05000, 2.27000, -13.53000)
+
+[sub_resource type="ConvexPolygonShape3D" id="North1"]
+points = PackedVector3Array(2.95000, 4.17000, -13.53000, 1.05000, 4.17000, -13.53000, 2.95000, 2.27000, -13.53000, 1.05000, 2.27000, -13.53000, 2.95000, 4.17000, -12.56000, 1.05000, 4.17000, -12.56000, 2.95000, 2.27000, -12.56000, 1.05000, 2.27000, -12.56000)
+
+[sub_resource type="BoxMesh" id="BeaconTread0"]
+material = SubResource("wood0")
+size = Vector3(1.62000, 0.33700, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread1"]
+material = SubResource("wood1")
+size = Vector3(1.62000, 0.53400, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread2"]
+material = SubResource("wood0")
+size = Vector3(1.62000, 0.73100, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread3"]
+material = SubResource("wood1")
+size = Vector3(1.62000, 0.92800, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread4"]
+material = SubResource("wood0")
+size = Vector3(1.62000, 1.12500, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread5"]
+material = SubResource("wood1")
+size = Vector3(1.62000, 1.32200, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread6"]
+material = SubResource("wood0")
+size = Vector3(1.62000, 1.51900, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread7"]
+material = SubResource("wood1")
+size = Vector3(1.62000, 1.71600, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread8"]
+material = SubResource("wood0")
+size = Vector3(1.62000, 1.91300, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconTread9"]
+material = SubResource("wood1")
+size = Vector3(1.62000, 2.11000, 0.27900)
+
+[sub_resource type="BoxMesh" id="BeaconLanding0"]
+material = SubResource("wood0")
+size = Vector3(1.62000, 2.11000, 0.37500)
+
+[sub_resource type="BoxMesh" id="BeaconLanding1"]
+material = SubResource("wood1")
+size = Vector3(1.62000, 2.11000, 0.37500)
+
+[sub_resource type="BoxMesh" id="BeaconPeg00"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 0.70000, 0.15000)
+
+[sub_resource type="BoxMesh" id="BeaconPeg01"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 2.53000, 0.15000)
+
+[sub_resource type="BoxMesh" id="BeaconPeg20"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 0.70000, 0.15000)
+
+[sub_resource type="BoxMesh" id="BeaconPeg21"]
+material = SubResource("wood2")
+size = Vector3(0.16000, 2.53000, 0.15000)
+
+[sub_resource type="ConvexPolygonShape3D" id="Beacon0"]
+points = PackedVector3Array(7.69000, 3.80000, 0.18000, 9.31000, 3.80000, 0.18000, 7.69000, 3.60000, 0.18000, 9.31000, 3.60000, 0.18000, 7.69000, 5.77000, -2.61000, 9.31000, 5.77000, -2.61000, 7.69000, 3.60000, -2.61000, 9.31000, 3.60000, -2.61000)
+
+[sub_resource type="ConvexPolygonShape3D" id="Beacon1"]
+points = PackedVector3Array(7.69000, 5.77000, -2.61000, 9.31000, 5.77000, -2.61000, 7.69000, 3.60000, -2.61000, 9.31000, 3.60000, -2.61000, 7.69000, 5.77000, -3.36000, 9.31000, 5.77000, -3.36000, 7.69000, 3.60000, -3.36000, 9.31000, 3.60000, -3.36000)
+
+[node name="Boardwalks" type="Node3D"]
+
+[node name="Cove" type="StaticBody3D" parent="."]
+
+[node name="Tread0" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-17.22214, 2.91071, 1.50000)
+mesh = SubResource("CoveTread0")
+
+[node name="Tread1" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-16.94643, 3.01143, 1.50000)
+mesh = SubResource("CoveTread1")
+
+[node name="Tread2" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-16.67071, 3.11214, 1.50000)
+mesh = SubResource("CoveTread2")
+
+[node name="Tread3" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-16.39500, 3.21286, 1.50000)
+mesh = SubResource("CoveTread3")
+
+[node name="Tread4" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-16.11929, 3.31357, 1.50000)
+mesh = SubResource("CoveTread4")
+
+[node name="Tread5" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-15.84357, 3.41429, 1.50000)
+mesh = SubResource("CoveTread5")
+
+[node name="Tread6" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-15.56786, 3.51500, 1.50000)
+mesh = SubResource("CoveTread6")
+
+[node name="Landing0" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-15.24700, 3.51500, 1.50000)
+mesh = SubResource("CoveLanding0")
+
+[node name="Landing1" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-14.88100, 3.51500, 1.50000)
+mesh = SubResource("CoveLanding1")
+
+[node name="Landing2" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-14.51500, 3.51500, 1.50000)
+mesh = SubResource("CoveLanding2")
+
+[node name="Landing3" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-14.14900, 3.51500, 1.50000)
+mesh = SubResource("CoveLanding3")
+
+[node name="Landing4" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-13.78300, 3.51500, 1.50000)
+mesh = SubResource("CoveLanding4")
+
+[node name="Peg00" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-17.28500, 3.03000, 0.64000)
+mesh = SubResource("CovePeg00")
+
+[node name="Peg01" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-15.35500, 3.66500, 0.64000)
+mesh = SubResource("CovePeg01")
+
+[node name="Peg20" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-17.28500, 3.03000, 2.36000)
+mesh = SubResource("CovePeg20")
+
+[node name="Peg21" type="MeshInstance3D" parent="Cove"]
+position = Vector3(-15.35500, 3.66500, 2.36000)
+mesh = SubResource("CovePeg21")
+
+[node name="Ground0" type="CollisionShape3D" parent="Cove"]
+shape = SubResource("Cove0")
+
+[node name="Ground1" type="CollisionShape3D" parent="Cove"]
+shape = SubResource("Cove1")
+
+[node name="East" type="StaticBody3D" parent="."]
+
+[node name="Tread0" type="MeshInstance3D" parent="East"]
+position = Vector3(15.93333, 2.90333, 4.50000)
+mesh = SubResource("EastTread0")
+
+[node name="Tread1" type="MeshInstance3D" parent="East"]
+position = Vector3(15.50000, 2.99667, 4.50000)
+mesh = SubResource("EastTread1")
+
+[node name="Tread2" type="MeshInstance3D" parent="East"]
+position = Vector3(15.06667, 3.09000, 4.50000)
+mesh = SubResource("EastTread2")
+
+[node name="Tread3" type="MeshInstance3D" parent="East"]
+position = Vector3(14.63333, 3.18333, 4.50000)
+mesh = SubResource("EastTread3")
+
+[node name="Tread4" type="MeshInstance3D" parent="East"]
+position = Vector3(14.20000, 3.27667, 4.50000)
+mesh = SubResource("EastTread4")
+
+[node name="Tread5" type="MeshInstance3D" parent="East"]
+position = Vector3(13.76667, 3.37000, 4.50000)
+mesh = SubResource("EastTread5")
+
+[node name="Landing0" type="MeshInstance3D" parent="East"]
+position = Vector3(13.38750, 3.37000, 4.50000)
+mesh = SubResource("EastLanding0")
+
+[node name="Landing1" type="MeshInstance3D" parent="East"]
+position = Vector3(13.06250, 3.37000, 4.50000)
+mesh = SubResource("EastLanding1")
+
+[node name="Landing2" type="MeshInstance3D" parent="East"]
+position = Vector3(12.73750, 3.37000, 4.50000)
+mesh = SubResource("EastLanding2")
+
+[node name="Landing3" type="MeshInstance3D" parent="East"]
+position = Vector3(12.41250, 3.37000, 4.50000)
+mesh = SubResource("EastLanding3")
+
+[node name="Landing4" type="MeshInstance3D" parent="East"]
+position = Vector3(12.08750, 3.37000, 4.50000)
+mesh = SubResource("EastLanding4")
+
+[node name="Landing5" type="MeshInstance3D" parent="East"]
+position = Vector3(11.76250, 3.37000, 4.50000)
+mesh = SubResource("EastLanding5")
+
+[node name="Peg00" type="MeshInstance3D" parent="East"]
+position = Vector3(16.07500, 3.03000, 5.44500)
+mesh = SubResource("EastPeg00")
+
+[node name="Peg01" type="MeshInstance3D" parent="East"]
+position = Vector3(13.47500, 3.52000, 5.44500)
+mesh = SubResource("EastPeg01")
+
+[node name="Peg20" type="MeshInstance3D" parent="East"]
+position = Vector3(16.07500, 3.03000, 3.55500)
+mesh = SubResource("EastPeg20")
+
+[node name="Peg21" type="MeshInstance3D" parent="East"]
+position = Vector3(13.47500, 3.52000, 3.55500)
+mesh = SubResource("EastPeg21")
+
+[node name="Ground0" type="CollisionShape3D" parent="East"]
+shape = SubResource("East0")
+
+[node name="Ground1" type="CollisionShape3D" parent="East"]
+shape = SubResource("East1")
+
+[node name="South" type="StaticBody3D" parent="."]
+
+[node name="Tread0" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 2.46937, 15.18375)
+mesh = SubResource("SouthTread0")
+
+[node name="Tread1" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 2.56875, 14.91125)
+mesh = SubResource("SouthTread1")
+
+[node name="Tread2" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 2.66812, 14.63875)
+mesh = SubResource("SouthTread2")
+
+[node name="Tread3" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 2.76750, 14.36625)
+mesh = SubResource("SouthTread3")
+
+[node name="Tread4" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 2.86687, 14.09375)
+mesh = SubResource("SouthTread4")
+
+[node name="Tread5" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 2.96625, 13.82125)
+mesh = SubResource("SouthTread5")
+
+[node name="Tread6" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 3.06562, 13.54875)
+mesh = SubResource("SouthTread6")
+
+[node name="Tread7" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 3.16500, 13.27625)
+mesh = SubResource("SouthTread7")
+
+[node name="Landing0" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 3.16500, 12.97500)
+mesh = SubResource("SouthLanding0")
+
+[node name="Landing1" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 3.16500, 12.64500)
+mesh = SubResource("SouthLanding1")
+
+[node name="Landing2" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.00000, 3.16500, 12.31500)
+mesh = SubResource("SouthLanding2")
+
+[node name="Peg00" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.89000, 2.59000, 15.24500)
+mesh = SubResource("SouthPeg00")
+
+[node name="Peg01" type="MeshInstance3D" parent="South"]
+position = Vector3(-4.89000, 3.31500, 13.06500)
+mesh = SubResource("SouthPeg01")
+
+[node name="Peg20" type="MeshInstance3D" parent="South"]
+position = Vector3(-3.11000, 2.59000, 15.24500)
+mesh = SubResource("SouthPeg20")
+
+[node name="Peg21" type="MeshInstance3D" parent="South"]
+position = Vector3(-3.11000, 3.31500, 13.06500)
+mesh = SubResource("SouthPeg21")
+
+[node name="Ground0" type="CollisionShape3D" parent="South"]
+shape = SubResource("South0")
+
+[node name="Ground1" type="CollisionShape3D" parent="South"]
+shape = SubResource("South1")
+
+[node name="North" type="StaticBody3D" parent="."]
+
+[node name="Tread0" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 2.49444, -15.67389)
+mesh = SubResource("NorthTread0")
+
+[node name="Tread1" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 2.58889, -15.42167)
+mesh = SubResource("NorthTread1")
+
+[node name="Tread2" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 2.68333, -15.16944)
+mesh = SubResource("NorthTread2")
+
+[node name="Tread3" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 2.77778, -14.91722)
+mesh = SubResource("NorthTread3")
+
+[node name="Tread4" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 2.87222, -14.66500)
+mesh = SubResource("NorthTread4")
+
+[node name="Tread5" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 2.96667, -14.41278)
+mesh = SubResource("NorthTread5")
+
+[node name="Tread6" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 3.06111, -14.16056)
+mesh = SubResource("NorthTread6")
+
+[node name="Tread7" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 3.15556, -13.90833)
+mesh = SubResource("NorthTread7")
+
+[node name="Tread8" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 3.25000, -13.65611)
+mesh = SubResource("NorthTread8")
+
+[node name="Landing0" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 3.25000, -13.36833)
+mesh = SubResource("NorthLanding0")
+
+[node name="Landing1" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 3.25000, -13.04500)
+mesh = SubResource("NorthLanding1")
+
+[node name="Landing2" type="MeshInstance3D" parent="North"]
+position = Vector3(2.00000, 3.25000, -12.72167)
+mesh = SubResource("NorthLanding2")
+
+[node name="Peg00" type="MeshInstance3D" parent="North"]
+position = Vector3(2.87000, 2.62000, -15.72500)
+mesh = SubResource("NorthPeg00")
+
+[node name="Peg01" type="MeshInstance3D" parent="North"]
+position = Vector3(2.87000, 3.40000, -13.45500)
+mesh = SubResource("NorthPeg01")
+
+[node name="Peg20" type="MeshInstance3D" parent="North"]
+position = Vector3(1.13000, 2.62000, -15.72500)
+mesh = SubResource("NorthPeg20")
+
+[node name="Peg21" type="MeshInstance3D" parent="North"]
+position = Vector3(1.13000, 3.40000, -13.45500)
+mesh = SubResource("NorthPeg21")
+
+[node name="Ground0" type="CollisionShape3D" parent="North"]
+shape = SubResource("North0")
+
+[node name="Ground1" type="CollisionShape3D" parent="North"]
+shape = SubResource("North1")
+
+[node name="Beacon" type="StaticBody3D" parent="."]
+
+[node name="Tread0" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 3.82850, 0.04050)
+mesh = SubResource("BeaconTread0")
+
+[node name="Tread1" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 3.92700, -0.23850)
+mesh = SubResource("BeaconTread1")
+
+[node name="Tread2" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.02550, -0.51750)
+mesh = SubResource("BeaconTread2")
+
+[node name="Tread3" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.12400, -0.79650)
+mesh = SubResource("BeaconTread3")
+
+[node name="Tread4" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.22250, -1.07550)
+mesh = SubResource("BeaconTread4")
+
+[node name="Tread5" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.32100, -1.35450)
+mesh = SubResource("BeaconTread5")
+
+[node name="Tread6" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.41950, -1.63350)
+mesh = SubResource("BeaconTread6")
+
+[node name="Tread7" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.51800, -1.91250)
+mesh = SubResource("BeaconTread7")
+
+[node name="Tread8" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.61650, -2.19150)
+mesh = SubResource("BeaconTread8")
+
+[node name="Tread9" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.71500, -2.47050)
+mesh = SubResource("BeaconTread9")
+
+[node name="Landing0" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.71500, -2.79750)
+mesh = SubResource("BeaconLanding0")
+
+[node name="Landing1" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(8.50000, 4.71500, -3.17250)
+mesh = SubResource("BeaconLanding1")
+
+[node name="Peg00" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(7.77000, 3.95000, 0.10500)
+mesh = SubResource("BeaconPeg00")
+
+[node name="Peg01" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(7.77000, 4.86500, -2.68500)
+mesh = SubResource("BeaconPeg01")
+
+[node name="Peg20" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(9.23000, 3.95000, 0.10500)
+mesh = SubResource("BeaconPeg20")
+
+[node name="Peg21" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(9.23000, 4.86500, -2.68500)
+mesh = SubResource("BeaconPeg21")
+
+[node name="Ground0" type="CollisionShape3D" parent="Beacon"]
+shape = SubResource("Beacon0")
+
+[node name="Ground1" type="CollisionShape3D" parent="Beacon"]
+shape = SubResource("Beacon1")

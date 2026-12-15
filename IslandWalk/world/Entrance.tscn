@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/Entrance.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.4470588235294118, 0.27058823529411763, 0.17254901960784313, 1)
+
+[sub_resource type="StandardMaterial3D" id="Inset"]
+albedo_color = Color(0.5843137254901961, 0.3764705882352941, 0.22745098039215686, 1)
+
+[sub_resource type="StandardMaterial3D" id="Rib"]
+albedo_color = Color(0.30980392156862746, 0.20392156862745098, 0.17254901960784313, 1)
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.9254901960784314, 0.7137254901960784, 0.3843137254901961, 1)
+
+[sub_resource type="BoxShape3D" id="Leaf"]
+size = Vector3(0.815,2.50,0.085)
+
+[sub_resource type="BoxMesh" id="Panel"]
+size = Vector3(0.815,2.50,0.085)
+material = SubResource("Oak")
+
+[sub_resource type="BoxMesh" id="Inlay"]
+size = Vector3(0.66,0.984,0.115)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Strip"]
+size = Vector3(0.81,0.09,0.158)
+material = SubResource("Rib")
+
+[sub_resource type="BoxMesh" id="Handle"]
+size = Vector3(0.063,0.30,0.228)
+material = SubResource("Brass")
+
+[node name="Entrance" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Left" type="AnimatableBody3D" parent="."]
+position = Vector3(-0.404,1.26,0)
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Left"]
+shape = SubResource("Leaf")
+
+[node name="Panel0" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,0,0)
+mesh = SubResource("Panel")
+
+[node name="Inlay1" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,-0.585,0)
+mesh = SubResource("Inlay")
+
+[node name="Inlay2" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,0.585,0)
+mesh = SubResource("Inlay")
+
+[node name="Strip3" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,-1.14,0)
+mesh = SubResource("Strip")
+
+[node name="Strip4" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,1.14,0)
+mesh = SubResource("Strip")
+
+[node name="Strip5" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,0,0)
+mesh = SubResource("Strip")
+
+[node name="Handle6" type="MeshInstance3D" parent="Left"]
+position = Vector3(0.286,-0.08,0)
+mesh = SubResource("Handle")
+
+[node name="Right" type="AnimatableBody3D" parent="."]
+position = Vector3(0.404,1.26,0)
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Right"]
+shape = SubResource("Leaf")
+
+[node name="Panel0" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,0,0)
+mesh = SubResource("Panel")
+
+[node name="Inlay1" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,-0.585,0)
+mesh = SubResource("Inlay")
+
+[node name="Inlay2" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,0.585,0)
+mesh = SubResource("Inlay")
+
+[node name="Strip3" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,-1.14,0)
+mesh = SubResource("Strip")
+
+[node name="Strip4" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,1.14,0)
+mesh = SubResource("Strip")
+
+[node name="Strip5" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,0,0)
+mesh = SubResource("Strip")
+
+[node name="Handle6" type="MeshInstance3D" parent="Right"]
+position = Vector3(-0.286,-0.08,0)
+mesh = SubResource("Handle")
