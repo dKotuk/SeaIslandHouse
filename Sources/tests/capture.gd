@@ -36,4 +36,6 @@ func go():
 	await shot("bridge",1.0,Vector3(-1.05,5.71,31.5),Vector3(-1.05,7.3,1))
 	await shot("night",2.0,Vector3(-14.6,6.4,1.6),Vector3(0,9.2,3))
 	await shot("trail",0.0,Vector3(-1.05,5.63,36.1),Vector3(9,8,50))
+	game.get_node("Island").time = 2.92
+	await shot("cove",0.0,Vector3(-2.2,5.97,22.94),Vector3(-9.0,1.62,22.94))
 	quit(int(failed))

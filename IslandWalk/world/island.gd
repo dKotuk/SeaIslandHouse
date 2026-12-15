@@ -16,6 +16,7 @@ var lights: Array[OmniLight3D] = []
 var dark := 0.0
 var solid := StaticBody3D.new()
 var life := preload("res://world/coast_life.gd").new()
+var channel := preload("res://world/ocean_life.gd").new()
 
 func _ready() -> void:
 	solid.name = "IslandGround"
@@ -47,6 +48,7 @@ func _ready() -> void:
 	boat = $Boat
 	boat_home = boat.position
 	life.plant(self)
+	channel.setup(self)
 	_setup_world()
 	_process(0.0)
 
@@ -142,6 +144,7 @@ func _setup_world() -> void:
 func set_twilight(value: float) -> void:
 	dark = value
 	life.set_dusk(dark)
+	channel.set_dusk(dark)
 	water.set_shader_parameter("dusk",dark)
 	beam.set_shader_parameter("strength",0.006+0.39*dark)
 	lens.emission_energy_multiplier = 0.36+1.17*dark
@@ -152,16 +155,17 @@ func set_twilight(value: float) -> void:
 func _process(delta: float) -> void:
 	time += delta
 	life.update_time(time)
+	channel.update_time(time)
 	water.set_shader_parameter("clock_sec",time)
 	rotor.rotation = Vector3(0.0,time*0.49,-0.055)
-	boat.position = boat_home + Vector3(0.08*sin(time*0.53),0.074*sin(time*1.3)+0.04*cos(time*0.93),0.093*sin(time*0.66))
+	boat.position = boat_home + Vector3(0.08*sin(time*0.53),(channel.wave(boat_home,time)-0.27)*0.78,0.093*sin(time*0.66))
 	boat.rotation = Vector3(0.043*sin(time*1.26),0.04*cos(time*0.51),0.036*sin(time*1.63))
 	for j in 3:
 		var flecks: Node3D = get_node("Whitecaps%d" % j)
 		flecks.position = Vector3(0.36*sin(time*0.7+j),0.091*sin(time*1.35+j*2.1)-0.089,0.12*cos(time*0.6+j))
 	for j in 5:
 		var buoy: Node3D = get_node("Float%d" % j)
-		buoy.position.y = 0.28+0.107*sin(time*1.31+j*1.7)
+		buoy.position.y = channel.wave(buoy.position,time)
 		buoy.rotation.z = sin(time*1.24+j)*0.18
 	for j in 2:
 		var sail: Node3D = get_node("Sail%d" % j)
