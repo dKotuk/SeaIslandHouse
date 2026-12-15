@@ -39,6 +39,11 @@ jobs:
           set -euo pipefail
           mkdir -p Builds/Linux Builds/Windows
           godot --headless --path IslandWalk --import
+          for test in Sources/tests/{tour,hike,world}.gd; do
+            timeout 150 godot --headless --path IslandWalk --fixed-fps 60 --script "$PWD/$test" 2>&1 | tee "$RUNNER_TEMP/test.log"
+            grep -q 'FAILURES = 0' "$RUNNER_TEMP/test.log"
+            if grep -q 'ERROR:' "$RUNNER_TEMP/test.log"; then exit 1; fi
+          done
           godot --headless --path IslandWalk --export-release Linux "$PWD/Builds/Linux/SeaIslandHouse.x86_64"
           godot --headless --path IslandWalk --export-release "Windows Desktop" "$PWD/Builds/Windows/SeaIslandHouse.exe"
           Builds/Linux/SeaIslandHouse.x86_64 --headless --quit-after 120 2>&1 | tee "$RUNNER_TEMP/sea.log"
