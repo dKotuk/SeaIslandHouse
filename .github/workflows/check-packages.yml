@@ -1,0 +1,58 @@
+name: Check packaged games
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-packages.yml']
+  workflow_run:
+    workflows: ['Build SeaIslandHouse for Linux and Windows']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: Linux
+            suffix: x86_64
+          - os: windows-2022
+            platform: Windows
+            suffix: exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Builds
+      - name: Verify SHA-256 and launch the archived game outside the project
+        shell: python
+        run: |
+          import hashlib, os, pathlib, subprocess, tempfile, zipfile
+          root = pathlib.Path('Builds')
+          name = '${{ matrix.platform }}/SeaIslandHouse-${{ matrix.platform }}-x86_64.zip'
+          sha = {line.split()[1]: line.split()[0] for line in (root / 'SHA256SUMS.txt').read_text().splitlines()}
+          actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+          assert actual == sha[name], 'Checksum mismatch'
+          print(name, actual)
+          with tempfile.TemporaryDirectory() as tmp:
+              with zipfile.ZipFile(root / name) as archive:
+                  archive.extractall(tmp)
+              exe = pathlib.Path(tmp) / 'SeaIslandHouse' / 'SeaIslandHouse.${{ matrix.suffix }}'
+              if os.name != 'nt':
+                  exe.chmod(0o755)
+              log = exe.parent / 'game.log'
+              subprocess.run([str(exe), '--headless', '--log-file', str(log), '--quit-after', '120'],
+                             cwd=exe.parent, check=True, timeout=60)
+              text = log.read_text(encoding='utf-8')
+              print(text)
+              assert 'Godot Engine' in text and 'ERROR:' not in text, 'Game startup failed'
