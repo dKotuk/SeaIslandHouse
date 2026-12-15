@@ -1,21 +1,22 @@
 extends Node
 ## Полный оборот занимает восемь минут. Пока игрок не включит смену времени, свет постоянный.
 const TITLES := ["День", "Закат", "Ночь", "Рассвет"]
-const SKY_TOP := ["498cb1","656194","14294e","6a8eac"]
-const SKY_LOW := ["c5dedc","ed996a","4b6892","f6c699"]
-const TINT := ["ffedcf","ffad6e","99bded","ffcea2"]
-const AMBIENT := ["d2e8ef","d4c3ce","7496c6","d9d4db"]
-const HAZE := ["91b6bf","c78772","304769","d4ac97"]
-const DIRECT := [0.77,0.57,0.245,0.62]
-const DIFFUSE := [0.43,0.405,0.30,0.41]
-const HORIZON := [0.68,0.61,0.40,0.615]
-const ALT := [-48.0,-11.0,-31.0,-14.0]
-const AZ := [-53.0,-105.0,-231.0,-322.0]
-const DUSK := [0.0,0.62,1.0,0.42]
+const SKY_TOP := ["2381c4","514884","11224d","5079b5"]
+const SKY_LOW := ["c2edf6","ffab72","4d78a9","ffcb9c"]
+const TINT := ["ffefcd","ff9956","98beff","ffd294"]
+const AMBIENT := ["b8d9ed","efc0c6","87b5ec","efcbd1"]
+const HAZE := ["7db2c9","da866d","294470","d59889"]
+const DIRECT := [0.55,0.52,0.24,0.58]
+const DIFFUSE := [0.335,0.37,0.31,0.39]
+const HORIZON := [1.01,0.93,0.59,0.98]
+const ALT := [-43.0,-8.0,-28.0,-11.0]
+const AZ := [-57.0,-148.0,-242.0,-322.0]
+const DUSK := [0.0,0.64,1.0,0.37]
+const GLOW := [0.0,1.0,0.0,0.67]
 
 @onready var sun: DirectionalLight3D = $"../Sun"
 @onready var env: Environment = $"../Day".environment
-@onready var sky: ProceduralSkyMaterial = env.sky.sky_material
+var sky := ShaderMaterial.new()
 @onready var island = $"../Island"
 @onready var stove: OmniLight3D = $"../Buildings/WarmLight2"
 var angle := 0.0
@@ -28,6 +29,8 @@ var stars := MultiMeshInstance3D.new()
 var star_material := StandardMaterial3D.new()
 
 func _ready() -> void:
+	sky.shader = preload("res://world/horizon.gdshader")
+	env.sky.sky_material = sky
 	var points := MultiMesh.new()
 	points.transform_format = MultiMesh.TRANSFORM_3D
 	var dot_mesh := SphereMesh.new()
@@ -89,10 +92,18 @@ func _apply() -> void:
 	env.ambient_light_energy = lerpf(DIFFUSE[i],DIFFUSE[j],blend)*intensity
 	env.background_energy_multiplier = lerpf(HORIZON[i],HORIZON[j],blend)*intensity
 	env.fog_light_color = Color(HAZE[i]).lerp(Color(HAZE[j]),blend)
-	env.fog_density = 0.00245+0.0012*night
-	sky.sky_top_color = Color(SKY_TOP[i]).lerp(Color(SKY_TOP[j]),blend)
-	sky.sky_horizon_color = Color(SKY_LOW[i]).lerp(Color(SKY_LOW[j]),blend)
-	sky.ground_horizon_color = sky.sky_horizon_color
+	env.fog_density = 0.00125+0.00105*night
+	var horizon := Color(SKY_LOW[i]).lerp(Color(SKY_LOW[j]),blend)
+	var source := sun.global_basis.z.normalized()
+	sky.set_shader_parameter("zenith",Color(SKY_TOP[i]).lerp(Color(SKY_TOP[j]),blend))
+	sky.set_shader_parameter("horizon",horizon)
+	sky.set_shader_parameter("celestial",source)
+	sky.set_shader_parameter("glow",sun.light_color)
+	sky.set_shader_parameter("night",smoothstep(0.65,0.97,night))
+	sky.set_shader_parameter("afterglow",lerpf(GLOW[i],GLOW[j],blend))
+	island.water.set_shader_parameter("sunlight",source)
+	island.water.set_shader_parameter("sky_tint",horizon*env.background_energy_multiplier)
+	island.water.set_shader_parameter("sun_tint",sun.light_color*intensity)
 	island.set_twilight(night)
 	stars.visible = night > 0.65
 	star_material.albedo_color = Color(0.95,0.92,0.82,smoothstep(0.65,1.0,night)*0.82)

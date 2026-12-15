@@ -15,6 +15,7 @@ var lens := StandardMaterial3D.new()
 var lights: Array[OmniLight3D] = []
 var dark := 0.0
 var solid := StaticBody3D.new()
+var life := preload("res://world/coast_life.gd").new()
 
 func _ready() -> void:
 	solid.name = "IslandGround"
@@ -45,6 +46,7 @@ func _ready() -> void:
 		_shape(deck, Transform3D(Basis.IDENTITY, center), String(pier.name))
 	boat = $Boat
 	boat_home = boat.position
+	life.plant(self)
 	_setup_world()
 	_process(0.0)
 
@@ -115,7 +117,7 @@ func _setup_world() -> void:
 	for pos in [Vector3(-23.93,5.50,0.14), Vector3(23.65,5.50,5.86), Vector3(-6.64,6.94,7.77), Vector3(-9.45,6.52,3.97), Vector3(7.23,6.53,-0.76), Vector3(1.11,6.64,34.23), Vector3(8.5,26.8,-6)]:
 		var lamp := OmniLight3D.new()
 		lamp.position = pos
-		lamp.omni_range = 5.85
+		lamp.omni_range = 6.4
 		lamp.light_color = Color("ffbf76")
 		lamp.light_specular = 0.15
 		add_child(lamp)
@@ -139,21 +141,24 @@ func _setup_world() -> void:
 
 func set_twilight(value: float) -> void:
 	dark = value
-	beam.set_shader_parameter("strength",0.028+0.38*dark)
+	life.set_dusk(dark)
+	water.set_shader_parameter("dusk",dark)
+	beam.set_shader_parameter("strength",0.006+0.39*dark)
 	lens.emission_energy_multiplier = 0.36+1.17*dark
 	for lamp in lights:
-		lamp.light_energy = dark*1.58
+		lamp.light_energy = dark*2.18
 		lamp.visible = dark > 0.01
 
 func _process(delta: float) -> void:
 	time += delta
+	life.update_time(time)
 	water.set_shader_parameter("clock_sec",time)
 	rotor.rotation = Vector3(0.0,time*0.49,-0.055)
 	boat.position = boat_home + Vector3(0.08*sin(time*0.53),0.074*sin(time*1.3)+0.04*cos(time*0.93),0.093*sin(time*0.66))
 	boat.rotation = Vector3(0.043*sin(time*1.26),0.04*cos(time*0.51),0.036*sin(time*1.63))
 	for j in 3:
 		var flecks: Node3D = get_node("Whitecaps%d" % j)
-		flecks.position = Vector3(0.36*sin(time*0.7+j),0.144*sin(time*1.35+j*2.1)-0.086,0.12*cos(time*0.6+j))
+		flecks.position = Vector3(0.36*sin(time*0.7+j),0.091*sin(time*1.35+j*2.1)-0.089,0.12*cos(time*0.6+j))
 	for j in 5:
 		var buoy: Node3D = get_node("Float%d" % j)
 		buoy.position.y = 0.28+0.107*sin(time*1.31+j*1.7)
@@ -170,7 +175,7 @@ func _process(delta: float) -> void:
 		puffs[j].scale = Vector3.ONE*(0.3+f*1.72)*smoothstep(0.0,0.09,f)*(1.0-smoothstep(0.69,1.0,f))*0.60/(0.36+0.21*j) + Vector3.ONE*0.005
 	for j in trees.size():
 		var tree := trees[j]
-		var gust := 0.016*sin(time*0.97+tree.position.x*0.16)+0.005*cos(time*2.3+j)
+		var gust := 0.020*sin(0.85*tree.position.x+0.55*tree.position.z-time*2.35)+0.005*cos(time*3.1+j)
 		tree.rotation.z = gust
 		tree.rotation.x = gust*0.52
 	for j in clouds.size():
