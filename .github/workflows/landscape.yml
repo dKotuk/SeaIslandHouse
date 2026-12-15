@@ -1,0 +1,40 @@
+name: Check landscape in OpenGL
+on:
+  push:
+    branches: [world-v5]
+permissions:
+  contents: write
+jobs:
+  view:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            IslandWalk
+            Sources/tests
+            docs
+      - run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o editor.zip
+          echo '9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65  editor.zip' | sha512sum -c -
+          unzip -q editor.zip
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          chmod +x godot
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Capture actual game frames
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -eo pipefail
+          mkdir -p docs/game
+          timeout 150 xvfb-run -a -s '-screen 0 1600x1000x24' godot --path IslandWalk --audio-driver Dummy --fixed-fps 30 --resolution 1280x720 --script "$PWD/Sources/tests/capture.gd" -- "$PWD/docs/game" 2>&1 | tee "$RUNNER_TEMP/log"
+          if grep 'ERROR:' "$RUNNER_TEMP/log"; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/game/*.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "Capture island views from Godot Compatibility"
+          git push origin HEAD:world-v5
