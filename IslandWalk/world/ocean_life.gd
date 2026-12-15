@@ -106,7 +106,8 @@ func _dolphin() -> ArrayMesh:
 		var edge := Vector3(-0.1,0.31,0.045*s)
 		for pair in [[Vector3(0.16,0.21,0),Vector3(-0.24,0.49,0)],
 				[Vector3(-0.24,0.49,0),Vector3(-0.19,0.31,0)],
-				[Vector3(-0.19,0.31,0),Vector3(-0.33,0.17,0)]]:
+				[Vector3(-0.19,0.31,0),Vector3(-0.33,0.17,0)],
+				[Vector3(-0.33,0.17,0),Vector3(0.16,0.21,0)]]:
 			_face(st,edge,pair[0],pair[1],back)
 		_face(st,Vector3(0.4,-0.07,0.18*s),Vector3(-0.1,-0.32,0.49*s),Vector3(0.12,-0.14,0.16*s),back)
 		_face(st,Vector3(-0.84,-0.04,0),Vector3(-1.2,-0.04,0.41*s),Vector3(-1.1,-0.06,0),back)

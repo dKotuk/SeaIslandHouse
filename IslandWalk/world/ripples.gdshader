@@ -20,5 +20,6 @@ void fragment() {
 	float second = 1.0-smoothstep(0.01,0.033,abs(d-radius+0.12));
 	float strength = splash<0.0 ? sin(pulse*3.14159)*0.55 : 1.0-smoothstep(0.12,1.0,age);
 	ALBEDO = mix(vec3(0.82,0.98,0.94),vec3(0.34,0.56,0.67),dusk);
-	ALPHA = (ring+0.44*second)*strength;
+	float streak = sin(p.x*16.0+clock_sec*2.0)*cos(p.y*18.0-clock_sec*1.6);
+	ALPHA = clamp((ring+0.44*second)*strength*(0.68+0.4*streak),0.0,1.0);
 }

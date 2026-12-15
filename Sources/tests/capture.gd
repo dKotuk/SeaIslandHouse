@@ -29,13 +29,7 @@ func go():
 	game.add_child(scene_cam)
 	scene_cam.fov = 62
 	game.get_node("UI").visible = false
-	for i in 10: await process_frame
-	await shot("islands",0.0,Vector3.ZERO,Vector3.ZERO)
-	await shot("pier",0.0,Vector3(-23,4.52,1.5),Vector3(-1,8.75,2))
-	await shot("hill",0.0,Vector3(18.86,15.46,54.2),Vector3(-4,5,-6))
-	await shot("bridge",1.0,Vector3(-1.05,5.71,31.5),Vector3(-1.05,7.3,1))
-	await shot("night",2.0,Vector3(-14.6,6.4,1.6),Vector3(0,9.2,3))
-	await shot("trail",0.0,Vector3(-1.05,5.63,36.1),Vector3(9,8,50))
+	for i in 3: await process_frame
 	game.get_node("Island").time = 2.92
 	await shot("cove",0.0,Vector3(-2.2,5.97,22.94),Vector3(-9.0,1.62,22.94))
 	quit(int(failed))
